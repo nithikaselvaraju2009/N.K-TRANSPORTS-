@@ -1,163 +1,360 @@
+
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="N.K Transports - Reliable city rides, outstation cabs, airport transfers and tour packages. Call 9980928885.">
-  <title>N.K Transports | Premium Cabs & Outstation Travels</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {theme:{extend:{colors:{brand:{black:'#070a08',card:'#0f1612',emerald:'#10b981',neon:'#00ff88',darkGreen:'#064e3b'}},fontFamily:{heading:['Outfit','sans-serif'],sans:['Plus Jakarta Sans','sans-serif']}}}};
-  </script>
+  <title>N.K. TRANSPORTS | Cab Services</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --green: #39ff88;
+      --dark: #050b08;
+      --card: #101a14;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: white;
+    }
+
+    .green { color: var(--green); }
+
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #06140b;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: #08110b;
+      border-bottom: 1px solid #1b3525;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    section { padding: 75px 8%; }
+
+    .hero {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.55)),
+        url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40a?w=1600')
+        center/cover;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      color: #c5d3c9;
+      max-width: 550px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .muted { color: #a6b5aa; line-height: 1.7; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #24432e;
+      border-radius: 13px;
+      padding: 25px;
+    }
+
+    .card h3 {
+      color: var(--green);
+      font-size: 20px;
+      margin: 15px 0 10px;
+    }
+
+    .card p { color: #b5c2b8; line-height: 1.6; }
+
+    .price {
+      color: var(--green);
+      font-size: 27px;
+      font-weight: 800;
+      margin-top: 15px;
+    }
+
+    form {
+      max-width: 650px;
+      margin-top: 30px;
+      background: var(--card);
+      padding: 28px;
+      border: 1px solid #24432e;
+      border-radius: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0 17px;
+      border-radius: 7px;
+      border: 1px solid #34523d;
+      background: #07100a;
+      color: white;
+      font: inherit;
+    }
+
+    label { color: #d5e1d8; font-size: 14px; }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    footer {
+      background: #030704;
+      padding: 35px 8%;
+      text-align: center;
+      color: #a6b5aa;
+      line-height: 2;
+    }
+
+    @media(max-width: 700px) {
+      header { flex-direction: column; gap: 15px; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      nav a { margin: 0; }
+      section { padding: 55px 6%; }
+    }
+  </style>
 </head>
-<body class="bg-[#070a08] text-gray-100 antialiased">
-  <div class="bg-gradient-to-r from-[#064e3b] via-[#093526] to-[#04281e] border-b border-emerald-500/30 text-xs sm:text-sm py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-emerald-300 font-medium"><span class="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse"></span>24/7 Outstation & City Cabs Available • Comfortable & Reliable Rides</div>
-      <a href="tel:9980928885" class="flex items-center gap-2 text-emerald-300 font-bold"><i data-lucide="phone-call" class="w-4 h-4"></i>Call: +91 9980928885</a>
+
+<body>
+
+<header>
+  <div class="logo">N.K. TRANSPORTS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#vehicles">Vehicles</a>
+    <a href="#booking">Book Now</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <p class="green">YOUR JOURNEY, OUR PRIORITY</p>
+    <h1>Travel Smart.<br><span class="green">Travel Safe.</span></h1>
+    <p>
+      Welcome to N.K. TRANSPORTS. We provide reliable and comfortable
+      transportation services for your everyday travel and long-distance journeys.
+    </p>
+    <a href="#booking" class="btn">Book Your Ride</a>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Our <span class="green">Services</span></h2>
+  <p class="muted">Comfortable transportation solutions for different travel needs.</p>
+
+  <div class="grid">
+    <div class="card">
+      <i data-lucide="car" class="green"></i>
+      <h3>Local Trips</h3>
+      <p>Convenient cab services for your daily city travel.</p>
+    </div>
+
+    <div class="card">
+      <i data-lucide="map" class="green"></i>
+      <h3>Outstation Trips</h3>
+      <p>Comfortable journeys to destinations outside the city.</p>
+    </div>
+
+    <div class="card">
+      <i data-lucide="plane" class="green"></i>
+      <h3>Airport Transfers</h3>
+      <p>Reliable pickup and drop services for airport travel.</p>
+    </div>
+
+    <div class="card">
+      <i data-lucide="calendar" class="green"></i>
+      <h3>Tour Packages</h3>
+      <p>Plan your trips and sightseeing journeys with us.</p>
     </div>
   </div>
+</section>
 
-  <header class="sticky top-0 z-50 bg-[#070a08]/95 backdrop-blur-md border-b border-emerald-900/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00ff88] to-[#065f46] p-0.5 shadow-lg shadow-emerald-500/20"><div class="w-full h-full bg-[#070a08] rounded-[10px] flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6 text-[#00ff88]"></i></div></div>
-        <div><div class="font-heading font-black text-xl sm:text-2xl tracking-wider text-white">N.K <span class="text-[#00ff88]">TRANSPORTS</span></div><p class="text-[10px] font-semibold text-emerald-400/80 tracking-widest uppercase">Safe • Punctual • Comfortable Rides</p></div>
-      </a>
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
-        <a href="#home" class="hover:text-[#00ff88]">Home</a><a href="#booking" class="hover:text-[#00ff88]">Book Ride</a><a href="#fleet" class="hover:text-[#00ff88]">Our Fleet</a><a href="#services" class="hover:text-[#00ff88]">Services</a><a href="#packages" class="hover:text-[#00ff88]">Packages</a><a href="#contact" class="hover:text-[#00ff88]">Contact</a>
-      </nav>
-      <div class="hidden sm:flex items-center gap-3"><a href="tel:9980928885" class="flex items-center gap-2 bg-emerald-950/60 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-emerald-300 font-bold text-sm"><i data-lucide="phone" class="w-4 h-4 text-[#00ff88]"></i>9980928885</a><a href="#booking" class="glow-btn px-5 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4"></i>Book a Cab</a></div>
-      <button id="mobileMenuBtn" aria-label="Toggle navigation" class="lg:hidden text-gray-300 p-2"><i data-lucide="menu" class="w-6 h-6"></i></button>
+<section id="vehicles">
+  <h2 class="section-title">Our <span class="green">Vehicles</span></h2>
+  <p class="muted">Choose a vehicle suitable for your journey.</p>
+
+  <div class="grid">
+    <div class="card">
+      <i data-lucide="car-front" class="green"></i>
+      <h3>Sedan</h3>
+      <p>Comfortable travel for individuals and small families.</p>
+      <div class="price">₹25/km</div>
     </div>
-    <div id="mobileMenu" class="hidden lg:hidden bg-[#0a0f0d] border-b border-emerald-900/50 px-6 py-5 space-y-4">
-      <a class="mobile-nav-link block" href="#home">Home</a><a class="mobile-nav-link block" href="#booking">Book a Ride</a><a class="mobile-nav-link block" href="#fleet">Our Fleet</a><a class="mobile-nav-link block" href="#services">Services</a><a class="mobile-nav-link block" href="#packages">Tour Packages</a><a class="mobile-nav-link block" href="#contact">Contact Us</a>
-      <a href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20would%20like%20to%20book%20a%20cab" class="glow-btn block text-center py-3 rounded-xl font-bold">WhatsApp Booking</a>
+
+    <div class="card">
+      <i data-lucide="car" class="green"></i>
+      <h3>SUV</h3>
+      <p>Spacious travel for families and group journeys.</p>
+      <div class="price">₹25/km</div>
     </div>
-  </header>
 
-  <main>
-    <section id="home" class="relative py-16 lg:py-24 overflow-hidden bg-grid-pattern">
-      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#00ff88]/10 blur-[130px] rounded-full pointer-events-none"></div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div class="text-center max-w-4xl mx-auto">
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold mb-6"><span class="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse"></span>Premier Transport & Cab Service</div>
-          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">Premium Rides, Seamless Journeys with <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] via-emerald-400 to-[#10b981]">N.K TRANSPORTS</span></h1>
-          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-9">From comfortable city rides to outstation journeys. Experience dependable chauffeurs, well-maintained vehicles and friendly 24/7 booking support.</p>
-          <div class="flex flex-col sm:flex-row justify-center gap-3 mb-12"><a href="#booking" class="glow-btn px-7 py-3.5 rounded-xl font-extrabold flex items-center justify-center gap-2"><i data-lucide="car-front" class="w-5 h-5"></i>Book Your Ride</a><a href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20need%20a%20cab%20quote" class="glow-btn-outline px-7 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i>WhatsApp Us</a></div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
-            <div class="glass-panel p-4 rounded-xl flex items-center gap-3"><div class="icon-tile"><i data-lucide="route"></i></div><div><b class="block text-sm">City & Outstation</b><small class="text-gray-400">Flexible travel</small></div></div>
-            <div class="glass-panel p-4 rounded-xl flex items-center gap-3"><div class="icon-tile"><i data-lucide="badge-indian-rupee"></i></div><div><b class="block text-sm">Clear Pricing</b><small class="text-gray-400">₹25 per km</small></div></div>
-            <div class="glass-panel p-4 rounded-xl flex items-center gap-3"><div class="icon-tile"><i data-lucide="sparkles"></i></div><div><b class="block text-sm">Clean Vehicles</b><small class="text-gray-400">Comfort first</small></div></div>
-            <div class="glass-panel p-4 rounded-xl flex items-center gap-3"><div class="icon-tile"><i data-lucide="headphones"></i></div><div><b class="block text-sm">Booking Support</b><small class="text-gray-400">9980928885</small></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="card">
+      <i data-lucide="bus" class="green"></i>
+      <h3>Tempo Traveller</h3>
+      <p>Suitable for group travel and family tours.</p>
+      <div class="price">₹25/km</div>
+    </div>
+  </div>
+</section>
 
-    <section id="booking" class="py-16 bg-[#0a100d] border-y border-emerald-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10"><span class="text-xs font-bold uppercase tracking-wider text-[#00ff88]">Instant Booking Request</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">Book Your Ride</h2><p class="text-gray-400 text-sm mt-2">Share your journey details and send your booking request directly through WhatsApp.</p></div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <form id="bookingForm" class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-2xl border border-emerald-500/30 space-y-5">
-            <div><label class="block text-xs font-bold uppercase text-emerald-400 mb-2">Trip Category</label><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <label class="trip-choice"><input type="radio" name="tripType" value="One-way drop" checked><span>One-Way Drop</span></label><label class="trip-choice"><input type="radio" name="tripType" value="Round trip"><span>Round Trip</span></label><label class="trip-choice"><input type="radio" name="tripType" value="Local rental"><span>Local Rental</span></label><label class="trip-choice"><input type="radio" name="tripType" value="Airport transfer"><span>Airport Transfer</span></label>
-            </div></div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <label class="field-label"><span><i data-lucide="map-pin"></i> Pickup City / Location</span><input id="pickupCity" required placeholder="Enter pickup location"></label>
-              <label class="field-label"><span><i data-lucide="flag"></i> Destination / Drop</span><input id="dropCity" required placeholder="Enter destination"></label>
-              <label class="field-label"><span><i data-lucide="car"></i> Choose Vehicle</span><select id="vehicleType"><option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option><option value="Ertiga 6-Seater">Ertiga 6-Seater</option><option value="Innova Crysta">Innova Crysta</option><option value="Fortuner">Fortuner</option><option value="Tempo Traveller">Tempo Traveller</option></select></label>
-              <label class="field-label"><span><i data-lucide="calendar"></i> Travel Date</span><input type="date" id="travelDate" required></label>
-              <label class="field-label"><span><i data-lucide="clock"></i> Pickup Time</span><input type="time" id="pickupTime" required value="06:00"></label>
-              <label class="field-label"><span><i data-lucide="users"></i> Number of Passengers</span><input type="number" id="passengers" min="1" max="45" value="1" required></label>
-              <label class="field-label"><span><i data-lucide="user"></i> Your Full Name</span><input id="custName" required placeholder="Enter your name"></label>
-              <label class="field-label"><span><i data-lucide="phone"></i> Contact Mobile Number</span><input id="custPhone" type="tel" required pattern="[0-9+() -]{8,18}" placeholder="Your phone number"></label>
-            </div>
-            <label class="field-label"><span><i data-lucide="notebook-pen"></i> Special Instructions (Optional)</span><textarea id="tripNotes" rows="3" placeholder="Landmarks, luggage or other requirements"></textarea></label>
-            <button type="submit" class="glow-btn w-full py-3.5 rounded-xl font-black flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i>Send Booking Request on WhatsApp</button>
-            <p class="text-xs text-gray-500">Your WhatsApp app will open with your booking details ready to send.</p>
-          </form>
-          <aside class="lg:col-span-5 space-y-5">
-            <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-[#0f1b14] to-[#080d0a]">
-              <div class="flex items-center justify-between pb-4 border-b border-emerald-900/50"><div><span class="text-[11px] font-bold text-emerald-400 tracking-wider uppercase">Our Standard Rate</span><h3 class="font-heading text-2xl font-black text-white">Simple & Transparent</h3></div><i data-lucide="badge-check" class="w-8 h-8 text-[#00ff88]"></i></div>
-              <div class="py-7 text-center"><div class="text-5xl font-black text-[#00ff88] font-heading">₹25<span class="text-lg text-gray-400">/km</span></div><p class="text-gray-400 text-sm mt-2">Same per-kilometre rate for all listed cab categories</p></div>
-              <div class="space-y-3 text-sm border-t border-emerald-900/50 pt-5"><div class="flex justify-between"><span class="text-gray-400">Rate per kilometre</span><b class="text-white">₹25</b></div><div class="flex justify-between"><span class="text-gray-400">Vehicle categories</span><b class="text-white">All listed cabs</b></div><div class="flex justify-between"><span class="text-gray-400">Final trip quote</span><b class="text-[#00ff88]">Confirm by phone</b></div></div>
-              <p class="text-xs text-gray-500 mt-5">Tolls, parking, driver allowance, minimum kilometres and other applicable charges (if any) should be confirmed before booking.</p>
-            </div>
-            <div class="glass-panel p-5 rounded-xl flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="icon-tile"><i data-lucide="phone-call"></i></div><div><small class="text-gray-400 block">Need immediate assistance?</small><b class="text-white">Call N.K. TRANSPORTS</b></div></div><a href="tel:9980928885" class="glow-btn px-4 py-2 rounded-lg text-sm font-bold">Call</a></div>
-          </aside>
-        </div>
-      </div>
-    </section>
+<section id="booking">
+  <h2 class="section-title">Book Your <span class="green">Ride</span></h2>
+  <p class="muted">Enter your journey details. Your booking request will open in WhatsApp.</p>
 
-    <section id="fleet" class="py-20 bg-[#070b09]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12"><span class="text-xs font-bold uppercase tracking-wider text-[#00ff88]">Well-Maintained & Comfortable</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">Our Vehicle Fleet</h2><p class="text-gray-400 text-sm mt-2">Choose a vehicle that suits your journey. All listed categories show the standard rate of ₹25/km.</p></div>
-        <div class="flex flex-wrap justify-center gap-2 mb-8"><button class="fleet-filter active" data-filter="all">All Vehicles</button><button class="fleet-filter" data-filter="sedan">Sedans</button><button class="fleet-filter" data-filter="suv">SUVs</button><button class="fleet-filter" data-filter="luxury">VIP Luxury</button><button class="fleet-filter" data-filter="group">Group / Van</button></div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="fleet-card glass-card-interactive rounded-2xl p-6" data-category="sedan"><div class="flex justify-between items-center mb-4"><span class="fleet-tag">Economy Sedan</span><b class="rate">₹25<span>/km</span></b></div><div class="vehicle-art sedan-art"><i data-lucide="car-front"></i></div><h3 class="font-heading text-xl font-bold text-white">Maruti Suzuki Dzire / Etios</h3><p class="text-xs text-gray-400 mt-2">A practical choice for city rides, airport transfers and outstation journeys.</p><div class="vehicle-meta"><span>4 + 1 Seats</span><span>2 Bags</span><span>AC</span></div><button class="book-vehicle glow-btn-outline w-full mt-5 py-3 rounded-xl text-xs font-bold" data-vehicle="Sedan (Dzire / Etios)">Book This Car <i data-lucide="arrow-right" class="inline w-4 h-4"></i></button></article>
-          <article class="fleet-card glass-card-interactive rounded-2xl p-6" data-category="suv"><div class="flex justify-between items-center mb-4"><span class="fleet-tag">Family SUV</span><b class="rate">₹25<span>/km</span></b></div><div class="vehicle-art suv-art"><i data-lucide="car-front"></i></div><h3 class="font-heading text-xl font-bold text-white">Maruti Suzuki Ertiga</h3><p class="text-xs text-gray-400 mt-2">Spacious seating for family trips, weekend travel and airport transfers.</p><div class="vehicle-meta"><span>6 + 1 Seats</span><span>3 Bags</span><span>Dual AC</span></div><button class="book-vehicle glow-btn-outline w-full mt-5 py-3 rounded-xl text-xs font-bold" data-vehicle="Ertiga 6-Seater">Book Ertiga <i data-lucide="arrow-right" class="inline w-4 h-4"></i></button></article>
-          <article class="fleet-card glass-card-interactive rounded-2xl p-6" data-category="suv"><div class="flex justify-between items-center mb-4"><span class="fleet-tag">Premium Comfort</span><b class="rate">₹25<span>/km</span></b></div><div class="vehicle-art premium-art"><i data-lucide="car-front"></i></div><h3 class="font-heading text-xl font-bold text-white">Toyota Innova Crysta</h3><p class="text-xs text-gray-400 mt-2">Comfortable long-distance travel with generous cabin and luggage space.</p><div class="vehicle-meta"><span>7 + 1 Seats</span><span>4 Bags</span><span>Captain Seats</span></div><button class="book-vehicle glow-btn w-full mt-5 py-3 rounded-xl text-xs font-black" data-vehicle="Innova Crysta">Book Innova Crysta <i data-lucide="arrow-right" class="inline w-4 h-4"></i></button></article>
-          <article class="fleet-card glass-card-interactive rounded-2xl p-6" data-category="luxury"><div class="flex justify-between items-center mb-4"><span class="fleet-tag">VIP Class</span><b class="rate">₹25<span>/km</span></b></div><div class="vehicle-art vip-art"><i data-lucide="car-front"></i></div><h3 class="font-heading text-xl font-bold text-white">Toyota Fortuner 4x4</h3><p class="text-xs text-gray-400 mt-2">A premium SUV option for special occasions and executive travel.</p><div class="vehicle-meta"><span>6 + 1 Seats</span><span>4 Bags</span><span>4x4</span></div><button class="book-vehicle glow-btn-outline w-full mt-5 py-3 rounded-xl text-xs font-bold" data-vehicle="Fortuner">Book Fortuner <i data-lucide="arrow-right" class="inline w-4 h-4"></i></button></article>
-          <article class="fleet-card glass-card-interactive rounded-2xl p-6" data-category="group"><div class="flex justify-between items-center mb-4"><span class="fleet-tag">Group Tours</span><b class="rate">₹25<span>/km</span></b></div><div class="vehicle-art van-art"><i data-lucide="bus-front"></i></div><h3 class="font-heading text-xl font-bold text-white">Force Tempo Traveller</h3><p class="text-xs text-gray-400 mt-2">Ideal for large families, group outings, pilgrimages and tours.</p><div class="vehicle-meta"><span>12–17 Seats</span><span>Group Luggage</span><span>AC</span></div><button class="book-vehicle glow-btn-outline w-full mt-5 py-3 rounded-xl text-xs font-bold" data-vehicle="Tempo Traveller">Book Tempo Traveller <i data-lucide="arrow-right" class="inline w-4 h-4"></i></button></article>
-          <article class="fleet-card glass-panel rounded-2xl p-6" data-category="group"><div class="icon-tile large"><i data-lucide="bus"></i></div><span class="fleet-tag mt-5 inline-block">Custom Fleet</span><h3 class="font-heading text-xl font-bold text-white mt-3">21–45 Seater Luxury Buses</h3><p class="text-xs text-gray-400 mt-2">Ask us about buses for events, college excursions and group travel.</p><div class="text-[#00ff88] font-bold mt-5">Custom quote available</div><a href="tel:9980928885" class="glow-btn w-full mt-5 py-3 rounded-xl text-xs font-black block text-center">Call For Bus Booking</a></article>
-        </div>
-      </div>
-    </section>
+  <form id="bookingForm">
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
 
-    <section id="services" class="py-20 bg-[#0a100d] border-y border-emerald-950">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12"><span class="text-xs font-bold uppercase tracking-wider text-[#00ff88]">End-to-End Mobility Solutions</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">Travel Services We Specialize In</h2><p class="text-gray-400 text-sm mt-2">Transportation for everyday travel, holidays and special occasions.</p></div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="glass-panel p-6 rounded-2xl"><div class="icon-tile large"><i data-lucide="route"></i></div><h3 class="font-heading text-lg font-bold mt-4">Outstation Trips & Drops</h3><p class="text-xs text-gray-400 mt-2">One-way drops and multi-day journeys between cities and destinations.</p></div>
-          <div class="glass-panel p-6 rounded-2xl"><div class="icon-tile large"><i data-lucide="plane"></i></div><h3 class="font-heading text-lg font-bold mt-4">Airport Pickups & Drops</h3><p class="text-xs text-gray-400 mt-2">Plan convenient airport transfers for arrivals and departures.</p></div>
-          <div class="glass-panel p-6 rounded-2xl"><div class="icon-tile large"><i data-lucide="briefcase-business"></i></div><h3 class="font-heading text-lg font-bold mt-4">Corporate Travel</h3><p class="text-xs text-gray-400 mt-2">Travel arrangements for meetings, office visits and corporate outings.</p></div>
-          <div class="glass-panel p-6 rounded-2xl"><div class="icon-tile large"><i data-lucide="party-popper"></i></div><h3 class="font-heading text-lg font-bold mt-4">Wedding & Event Travel</h3><p class="text-xs text-gray-400 mt-2">Vehicle arrangements for weddings, functions and guest transportation.</p></div>
-          <div class="glass-panel p-6 rounded-2xl"><div class="icon-tile large"><i data-lucide="mountain"></i></div><h3 class="font-heading text-lg font-bold mt-4">Hill Station Trips</h3><p class="text-xs text-gray-400 mt-2">Plan journeys to Ooty, Kodaikanal, Yercaud and other scenic destinations.</p></div>
-          <div class="glass-panel p-6 rounded-2xl"><div class="icon-tile large"><i data-lucide="landmark"></i></div><h3 class="font-heading text-lg font-bold mt-4">Pilgrimage & Heritage Tours</h3><p class="text-xs text-gray-400 mt-2">Arrange visits to popular temples, heritage sites and family destinations.</p></div>
-        </div>
-      </div>
-    </section>
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
 
-    <section id="packages" class="py-20 bg-[#070b09]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12"><span class="text-xs font-bold uppercase tracking-wider text-[#00ff88]">Handcrafted Itineraries</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">Popular Tour Destinations</h2><p class="text-gray-400 text-sm mt-2">Contact us for a trip quote based on your dates, vehicle and itinerary.</p></div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="glass-panel p-6 rounded-2xl"><div class="package-art"><i data-lucide="landmark"></i></div><span class="fleet-tag">Day Trip</span><h3 class="font-heading text-xl font-bold mt-3">Chennai → Tirupati</h3><p class="text-xs text-gray-400 mt-2">Plan a convenient temple visit with pickup and return travel.</p><a class="glow-btn block text-center rounded-xl py-3 mt-5 text-xs font-bold" href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20want%20a%20quote%20for%20Tirupati">Enquire on WhatsApp</a></article>
-          <article class="glass-panel p-6 rounded-2xl"><div class="package-art"><i data-lucide="mountain-snow"></i></div><span class="fleet-tag">Hill Station</span><h3 class="font-heading text-xl font-bold mt-3">Coimbatore → Ooty</h3><p class="text-xs text-gray-400 mt-2">Explore gardens, viewpoints, lakes and the Nilgiri hills.</p><a class="glow-btn block text-center rounded-xl py-3 mt-5 text-xs font-bold" href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20want%20a%20quote%20for%20Ooty">Enquire on WhatsApp</a></article>
-          <article class="glass-panel p-6 rounded-2xl"><div class="package-art"><i data-lucide="trees"></i></div><span class="fleet-tag">Holiday Tour</span><h3 class="font-heading text-xl font-bold mt-3">Madurai → Kodaikanal</h3><p class="text-xs text-gray-400 mt-2">Enjoy the lake, waterfalls, viewpoints and pine forest routes.</p><a class="glow-btn block text-center rounded-xl py-3 mt-5 text-xs font-bold" href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20want%20a%20quote%20for%20Kodaikanal">Enquire on WhatsApp</a></article>
-        </div>
-      </div>
-    </section>
+    <label>Pickup Location</label>
+    <input type="text" id="pickup" placeholder="Enter pickup location" required>
 
-    <section class="py-20 bg-[#0a100d] border-y border-emerald-950"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12"><span class="text-xs font-bold uppercase tracking-wider text-[#00ff88]">Safety & Comfort</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">Why Choose N.K Transports?</h2></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="glass-panel p-6 rounded-2xl text-center"><div class="icon-tile large mx-auto"><i data-lucide="shield-check"></i></div><h3 class="font-heading font-bold mt-4">Safety Focused</h3><p class="text-xs text-gray-400 mt-2">We put passenger comfort and safe travel first.</p></div>
-      <div class="glass-panel p-6 rounded-2xl text-center"><div class="icon-tile large mx-auto"><i data-lucide="badge-indian-rupee"></i></div><h3 class="font-heading font-bold mt-4">Clear Rate</h3><p class="text-xs text-gray-400 mt-2">Standard listed rate of ₹25 per kilometre.</p></div>
-      <div class="glass-panel p-6 rounded-2xl text-center"><div class="icon-tile large mx-auto"><i data-lucide="clock-3"></i></div><h3 class="font-heading font-bold mt-4">Punctual Service</h3><p class="text-xs text-gray-400 mt-2">Plan your pickup time in advance with our team.</p></div>
-      <div class="glass-panel p-6 rounded-2xl text-center"><div class="icon-tile large mx-auto"><i data-lucide="headset"></i></div><h3 class="font-heading font-bold mt-4">Booking Assistance</h3><p class="text-xs text-gray-400 mt-2">Reach our booking desk by call or WhatsApp.</p></div>
-    </div></div></section>
+    <label>Destination</label>
+    <input type="text" id="destination" placeholder="Enter destination" required>
 
-    <section class="py-20 bg-[#070b09]"><div class="max-w-4xl mx-auto px-4"><div class="text-center mb-10"><span class="text-xs font-bold uppercase tracking-wider text-[#00ff88]">Got Questions?</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-1">Frequently Asked Questions</h2></div><div class="space-y-3">
-      <div class="glass-panel rounded-xl overflow-hidden"><button class="faq-toggle w-full p-5 text-left flex justify-between items-center font-bold"><span>What is the cab fare per kilometre?</span><i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-emerald-400"></i></button><div class="faq-content hidden px-5 pb-5 text-sm text-gray-400">The listed standard rate is ₹25 per kilometre for all vehicle categories. Please confirm minimum kilometres and additional charges with our team before booking.</div></div>
-      <div class="glass-panel rounded-xl overflow-hidden"><button class="faq-toggle w-full p-5 text-left flex justify-between items-center font-bold"><span>How do I book a cab?</span><i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-emerald-400"></i></button><div class="faq-content hidden px-5 pb-5 text-sm text-gray-400">Fill in the booking form and press the WhatsApp booking button. Your trip details will be prepared in WhatsApp for you to send to our booking desk.</div></div>
-      <div class="glass-panel rounded-xl overflow-hidden"><button class="faq-toggle w-full p-5 text-left flex justify-between items-center font-bold"><span>Are tolls and parking included?</span><i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-emerald-400"></i></button><div class="faq-content hidden px-5 pb-5 text-sm text-gray-400">Tolls, parking, driver allowance and any applicable additional charges should be confirmed with our team while finalising your trip quote.</div></div>
-      <div class="glass-panel rounded-xl overflow-hidden"><button class="faq-toggle w-full p-5 text-left flex justify-between items-center font-bold"><span>How can I make an urgent booking?</span><i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-emerald-400"></i></button><div class="faq-content hidden px-5 pb-5 text-sm text-gray-400">Call our booking number at <a href="tel:9980928885" class="text-[#00ff88] font-bold">9980928885</a> or contact us on WhatsApp.</div></div>
-    </div></div></section>
+    <label>Travel Date</label>
+    <input type="date" id="date" required>
 
-    <section id="contact" class="py-20 bg-[#0a0f0d] border-t border-emerald-950"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
-      <div><span class="fleet-tag">24/7 Booking Desk</span><h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-4">Get in Touch with N.K Transports</h2><p class="text-gray-400 text-sm mt-4 max-w-lg">For cab bookings, fare quotes, tour packages and travel enquiries, contact our team.</p>
-        <a href="tel:9980928885" class="glass-panel p-4 rounded-xl flex items-center gap-4 mt-7"><div class="icon-tile large"><i data-lucide="phone-call"></i></div><div><small class="text-gray-400 block">Direct Booking Hotline</small><b class="text-xl text-white">+91 9980928885</b></div></a>
-        <a href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20have%20an%20enquiry" class="glass-panel p-4 rounded-xl flex items-center gap-4 mt-4"><div class="icon-tile large"><i data-lucide="message-circle"></i></div><div><small class="text-gray-400 block">WhatsApp Support & Fare Quotes</small><b class="text-emerald-300">Chat with 9980928885</b></div></a>
-      </div>
-      <div class="glass-panel p-7 sm:p-9 rounded-2xl"><div class="icon-tile large"><i data-lucide="send"></i></div><h3 class="font-heading text-2xl font-bold mt-5">Ready to travel?</h3><p class="text-sm text-gray-400 mt-2">Send us your pickup, destination and travel date. We'll help you plan your ride.</p><a href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20would%20like%20to%20enquire%20about%20a%20cab." class="glow-btn flex items-center justify-center gap-2 w-full py-3.5 rounded-xl mt-7 font-bold"><i data-lucide="message-circle"></i>Message Us on WhatsApp</a></div>
-    </div></section>
-  </main>
+    <label>Vehicle Type</label>
+    <select id="vehicle" required>
+      <option value="">Select a vehicle</option>
+      <option>Sedan</option>
+      <option>SUV</option>
+      <option>Tempo Traveller</option>
+    </select>
 
-  <footer class="border-t border-emerald-950 py-8"><div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4"><a href="#home" class="font-heading font-black text-xl">N.K <span class="text-[#00ff88]">TRANSPORTS</span></a><p class="text-xs text-gray-500 text-center">© <span id="year"></span> N.K Transports. All Rights Reserved. Contact: 9980928885.</p><div class="flex gap-3"><a href="tel:9980928885" class="icon-tile"><i data-lucide="phone"></i></a><a href="https://wa.me/919980928885" class="icon-tile"><i data-lucide="message-circle"></i></a></div></div></footer>
-  <a href="https://wa.me/919980928885?text=Hello%20N.K%20Transports%2C%20I%20need%20a%20cab" class="floating-whatsapp" aria-label="WhatsApp N.K Transports"><i data-lucide="message-circle"></i></a>
-  <script src="script.js"></script>
+    <label>Additional Requirements</label>
+    <textarea id="message" placeholder="Enter any additional details"></textarea>
+
+    <button type="submit" class="btn">Send Booking Request</button>
+  </form>
+
+  <p class="muted" style="margin-top:15px;">
+    Note: Final fare may depend on distance, tolls, parking, driver allowance
+    and other applicable charges. Confirm the total fare before booking.
+  </p>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact <span class="green">Us</span></h2>
+  <div class="card">
+    <h3>N.K. TRANSPORTS</h3>
+    <p>For bookings and enquiries, contact us.</p>
+    <p style="margin-top:15px;">
+      Phone: <a class="green" href="tel:9980928885">9980928885</a>
+    </p>
+    <p>
+      WhatsApp:
+      <a class="green" href="https://wa.me/919980928885">Chat with us</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">N.K. TRANSPORTS</div>
+  <p>Travel Smart. Travel Safe.</p>
+  <p>© 2026 N.K. TRANSPORTS. All rights reserved.</p>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  document.getElementById("bookingForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const pickup = document.getElementById("pickup").value;
+    const destination = document.getElementById("destination").value;
+    const date = document.getElementById("date").value;
+    const vehicle = document.getElementById("vehicle").value;
+    const message = document.getElementById("message").value;
+
+    const bookingMessage =
+      "N.K. TRANSPORTS - Booking Request\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Pickup: " + pickup + "\n" +
+      "Destination: " + destination + "\n" +
+      "Date: " + date + "\n" +
+      "Vehicle: " + vehicle + "\n" +
+      "Additional Details: " + message;
+
+    const whatsappNumber = "919980928885";
+    const whatsappURL =
+      "https://wa.me/" + whatsappNumber +
+      "?text=" + encodeURIComponent(bookingMessage);
+
+    window.open(whatsappURL, "_blank");
+  });
+</script>
+
 </body>
 </html>
