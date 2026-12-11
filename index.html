@@ -2,358 +2,903 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>N.K. TRANSPORTS | Cab Services</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.K. TRANSPORTS | Premium Cab Services</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Modern Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-  <style>
-    :root {
-      --green: #39ff88;
-      --dark: #050b08;
-      --card: #101a14;
+:root {
+    --bg: #06140f;
+    --dark: #0a1f17;
+    --card: #10291e;
+    --green: #00c878;
+    --light: #55e6a5;
+    --white: #f4fff8;
+    --muted: #a8bdb1;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    background: rgba(6,20,15,0.96);
+    border-bottom: 1px solid #1d4935;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #d8e8de;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-button {
+    background: var(--green);
+    color: #001c10 !important;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(3,17,11,.97), rgba(3,17,11,.65)),
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 680px;
+    padding: 90px 0;
+}
+
+.tagline {
+    color: var(--light);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: #c0d2c7;
+    font-size: 17px;
+    margin-bottom: 32px;
+    max-width: 550px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--green);
+    color: #001a0e;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--light);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 13px 23px;
+    border-radius: 7px;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.btn-outline:hover {
+    background: var(--green);
+    color: #001a0e;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.small-line {
+    width: 65px;
+    height: 4px;
+    background: var(--green);
+    margin: 15px auto;
+    border-radius: 5px;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid #204634;
+    border-radius: 12px;
+    padding: 30px 22px;
+    transition: .3s;
+}
+
+.service-card:hover,
+.vehicle-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+}
+
+.service-card .icon {
+    font-size: 32px;
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* WHY CHOOSE US */
+
+.why {
+    background: var(--dark);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-item {
+    text-align: center;
+    padding: 25px;
+}
+
+.why-item i {
+    font-size: 35px;
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.why-item p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* VEHICLES */
+
+.vehicles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.vehicle-card {
+    background: var(--card);
+    border: 1px solid #204634;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.vehicle-info {
+    padding: 23px;
+}
+
+.vehicle-info h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.vehicle-info p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.vehicle-info small {
+    color: var(--muted);
+}
+
+/* BOOKING */
+
+.booking {
+    background: var(--dark);
+}
+
+.booking-container {
+    max-width: 850px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid #20523a;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #d7e9df;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #315b45;
+    border-radius: 7px;
+    background: #071a11;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #82998c;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    background: var(--card);
+    border: 1px solid #204634;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+}
+
+.contact-card i {
+    color: var(--green);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #020b07;
+    border-top: 1px solid #1b3d2b;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.social-icons {
+    margin: 18px 0;
+}
+
+.social-icons a {
+    color: var(--green);
+    font-size: 22px;
+    margin: 0 12px;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    background: #25d366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 29px;
+    z-index: 999;
+    box-shadow: 0 5px 20px #0008;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
+    .vehicles-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--dark);
-      color: white;
+    .nav-links {
+        gap: 13px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 0;
     }
 
-    .green { color: var(--green); }
-
-    .btn {
-      display: inline-block;
-      background: var(--green);
-      color: #06140b;
-      padding: 13px 24px;
-      border-radius: 8px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: .2s;
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
     }
 
-    .btn:hover { transform: translateY(-2px); }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 8%;
-      background: #08110b;
-      border-bottom: 1px solid #1b3525;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+    .nav-links a {
+        font-size: 12px;
     }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-
-    nav a:hover { color: var(--green); }
-
-    section { padding: 75px 8%; }
 
     .hero {
-      min-height: 520px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.55)),
-        url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40a?w=1600')
-        center/cover;
+        min-height: 500px;
     }
 
     .hero h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      font-weight: 800;
-      line-height: 1.1;
-      margin: 20px 0;
+        font-size: 43px;
     }
 
-    .hero p {
-      color: #c5d3c9;
-      max-width: 550px;
-      line-height: 1.7;
-      margin-bottom: 25px;
+    .btn-outline {
+        margin: 12px 0 0;
     }
 
-    .section-title {
-      font-size: 34px;
-      font-weight: 800;
-      margin-bottom: 15px;
+    .services-grid,
+    .vehicles-grid,
+    .why-grid,
+    .contact-grid,
+    .booking-grid {
+        grid-template-columns: 1fr;
     }
 
-    .muted { color: #a6b5aa; line-height: 1.7; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      margin-top: 35px;
+    .section-heading h2 {
+        font-size: 29px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid #24432e;
-      border-radius: 13px;
-      padding: 25px;
+    .booking-container {
+        padding: 20px;
     }
-
-    .card h3 {
-      color: var(--green);
-      font-size: 20px;
-      margin: 15px 0 10px;
-    }
-
-    .card p { color: #b5c2b8; line-height: 1.6; }
-
-    .price {
-      color: var(--green);
-      font-size: 27px;
-      font-weight: 800;
-      margin-top: 15px;
-    }
-
-    form {
-      max-width: 650px;
-      margin-top: 30px;
-      background: var(--card);
-      padding: 28px;
-      border: 1px solid #24432e;
-      border-radius: 12px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0 17px;
-      border-radius: 7px;
-      border: 1px solid #34523d;
-      background: #07100a;
-      color: white;
-      font: inherit;
-    }
-
-    label { color: #d5e1d8; font-size: 14px; }
-
-    textarea { min-height: 90px; resize: vertical; }
-
-    footer {
-      background: #030704;
-      padding: 35px 8%;
-      text-align: center;
-      color: #a6b5aa;
-      line-height: 2;
-    }
-
-    @media(max-width: 700px) {
-      header { flex-direction: column; gap: 15px; }
-      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-      nav a { margin: 0; }
-      section { padding: 55px 6%; }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
-  <div class="logo">N.K. TRANSPORTS</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#vehicles">Vehicles</a>
-    <a href="#booking">Book Now</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<div class="container navbar">
+
+<a href="#home" class="logo">
+<i class="fa-solid fa-car-side"></i>
+N.K. <span>TRANSPORTS</span>
+</a>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#vehicles">Vehicles</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#booking" class="nav-button">Book Now</a></li>
+</ul>
+
+</div>
 </header>
 
+<!-- HERO SECTION -->
+
 <section class="hero" id="home">
-  <div>
-    <p class="green">YOUR JOURNEY, OUR PRIORITY</p>
-    <h1>Travel Smart.<br><span class="green">Travel Safe.</span></h1>
-    <p>
-      Welcome to N.K. TRANSPORTS. We provide reliable and comfortable
-      transportation services for your everyday travel and long-distance journeys.
-    </p>
-    <a href="#booking" class="btn">Book Your Ride</a>
-  </div>
+<div class="container">
+
+<div class="hero-content">
+
+<div class="tagline">
+<i class="fa-solid fa-road"></i>
+YOUR JOURNEY, OUR PRIORITY
+</div>
+
+<h1>
+Travel Smart.<br>
+<span>Travel Safe.</span>
+</h1>
+
+<p>
+Welcome to N.K. TRANSPORTS. Experience comfortable,
+reliable and convenient transportation for your everyday
+travel, airport transfers and long-distance journeys.
+</p>
+
+<a href="#booking" class="btn">
+<i class="fa-solid fa-calendar-check"></i>
+Book Your Ride
+</a>
+
+<a href="#services" class="btn-outline">
+Explore Services
+</a>
+
+</div>
+</div>
 </section>
+
+<!-- SERVICES -->
 
 <section id="services">
-  <h2 class="section-title">Our <span class="green">Services</span></h2>
-  <p class="muted">Comfortable transportation solutions for different travel needs.</p>
+<div class="container">
 
-  <div class="grid">
-    <div class="card">
-      <i data-lucide="car" class="green"></i>
-      <h3>Local Trips</h3>
-      <p>Convenient cab services for your daily city travel.</p>
-    </div>
+<div class="section-heading">
+<h2>Our <span>Services</span></h2>
+<div class="small-line"></div>
+<p>Transportation solutions for every journey.</p>
+</div>
 
-    <div class="card">
-      <i data-lucide="map" class="green"></i>
-      <h3>Outstation Trips</h3>
-      <p>Comfortable journeys to destinations outside the city.</p>
-    </div>
+<div class="services-grid">
 
-    <div class="card">
-      <i data-lucide="plane" class="green"></i>
-      <h3>Airport Transfers</h3>
-      <p>Reliable pickup and drop services for airport travel.</p>
-    </div>
+<div class="service-card">
+<div class="icon"><i class="fa-solid fa-city"></i></div>
+<h3>Local Trips</h3>
+<p>Convenient cab services for your daily city travel.</p>
+</div>
 
-    <div class="card">
-      <i data-lucide="calendar" class="green"></i>
-      <h3>Tour Packages</h3>
-      <p>Plan your trips and sightseeing journeys with us.</p>
-    </div>
-  </div>
+<div class="service-card">
+<div class="icon"><i class="fa-solid fa-route"></i></div>
+<h3>Outstation Trips</h3>
+<p>Comfortable journeys to destinations outside the city.</p>
+</div>
+
+<div class="service-card">
+<div class="icon"><i class="fa-solid fa-plane-departure"></i></div>
+<h3>Airport Transfers</h3>
+<p>Reliable pickup and drop services for airport travel.</p>
+</div>
+
+<div class="service-card">
+<div class="icon"><i class="fa-solid fa-map-location-dot"></i></div>
+<h3>Tour Packages</h3>
+<p>Plan your sightseeing trips and family journeys.</p>
+</div>
+
+</div>
+</div>
 </section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why">
+<div class="container">
+
+<div class="section-heading">
+<h2>Why Choose <span>Us?</span></h2>
+<div class="small-line"></div>
+<p>Your comfort and convenience matter to us.</p>
+</div>
+
+<div class="why-grid">
+
+<div class="why-item">
+<i class="fa-solid fa-shield-halved"></i>
+<h3>Reliable Service</h3>
+<p>Focus on dependable transportation and service.</p>
+</div>
+
+<div class="why-item">
+<i class="fa-solid fa-car"></i>
+<h3>Comfortable Rides</h3>
+<p>Vehicle options for different travel requirements.</p>
+</div>
+
+<div class="why-item">
+<i class="fa-solid fa-headset"></i>
+<h3>Easy Booking</h3>
+<p>Send your booking request directly through WhatsApp.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- VEHICLES -->
 
 <section id="vehicles">
-  <h2 class="section-title">Our <span class="green">Vehicles</span></h2>
-  <p class="muted">Choose a vehicle suitable for your journey.</p>
+<div class="container">
 
-  <div class="grid">
-    <div class="card">
-      <i data-lucide="car-front" class="green"></i>
-      <h3>Sedan</h3>
-      <p>Comfortable travel for individuals and small families.</p>
-      <div class="price">₹25/km</div>
-    </div>
+<div class="section-heading">
+<h2>Our <span>Vehicles</span></h2>
+<div class="small-line"></div>
+<p>Choose the right vehicle for your journey.</p>
+</div>
 
-    <div class="card">
-      <i data-lucide="car" class="green"></i>
-      <h3>SUV</h3>
-      <p>Spacious travel for families and group journeys.</p>
-      <div class="price">₹25/km</div>
-    </div>
+<div class="vehicles-grid">
 
-    <div class="card">
-      <i data-lucide="bus" class="green"></i>
-      <h3>Tempo Traveller</h3>
-      <p>Suitable for group travel and family tours.</p>
-      <div class="price">₹25/km</div>
-    </div>
-  </div>
+<div class="vehicle-card">
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85" alt="Sedan car">
+
+<div class="vehicle-info">
+<h3><i class="fa-solid fa-car-side"></i> Sedan</h3>
+<p>Comfortable travel for individuals and small families.</p>
+<div class="price">₹25/km</div>
+<small>Final fare to be confirmed before booking.</small>
+</div>
+</div>
+
+<div class="vehicle-card">
+<img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="SUV vehicle">
+
+<div class="vehicle-info">
+<h3><i class="fa-solid fa-car"></i> SUV</h3>
+<p>Spacious travel for families and group journeys.</p>
+<div class="price">₹25/km</div>
+<small>Final fare to be confirmed before booking.</small>
+</div>
+</div>
+
+<div class="vehicle-card">
+<img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=85" alt="Traveller vehicle">
+
+<div class="vehicle-info">
+<h3><i class="fa-solid fa-van-shuttle"></i> Tempo Traveller</h3>
+<p>Suitable for group travel and family tours.</p>
+<div class="price">₹25/km</div>
+<small>Final fare to be confirmed before booking.</small>
+</div>
+</div>
+
+</div>
+</div>
 </section>
 
-<section id="booking">
-  <h2 class="section-title">Book Your <span class="green">Ride</span></h2>
-  <p class="muted">Enter your journey details. Your booking request will open in WhatsApp.</p>
+<!-- BOOKING -->
 
-  <form id="bookingForm">
-    <label>Full Name</label>
-    <input type="text" id="name" placeholder="Enter your name" required>
+<section class="booking" id="booking">
+<div class="container">
 
-    <label>Phone Number</label>
-    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+<div class="section-heading">
+<h2>Book Your <span>Ride</span></h2>
+<div class="small-line"></div>
+<p>Fill in your journey details to send a booking request.</p>
+</div>
 
-    <label>Pickup Location</label>
-    <input type="text" id="pickup" placeholder="Enter pickup location" required>
+<div class="booking-container">
 
-    <label>Destination</label>
-    <input type="text" id="destination" placeholder="Enter destination" required>
+<form id="bookingForm">
 
-    <label>Travel Date</label>
-    <input type="date" id="date" required>
+<div class="booking-grid">
 
-    <label>Vehicle Type</label>
-    <select id="vehicle" required>
-      <option value="">Select a vehicle</option>
-      <option>Sedan</option>
-      <option>SUV</option>
-      <option>Tempo Traveller</option>
-    </select>
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+</div>
 
-    <label>Additional Requirements</label>
-    <textarea id="message" placeholder="Enter any additional details"></textarea>
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter phone number" pattern="[0-9]{10}" maxlength="10" required>
+</div>
 
-    <button type="submit" class="btn">Send Booking Request</button>
-  </form>
+<div class="form-group">
+<label>Pickup Location</label>
+<input type="text" id="pickup" placeholder="Enter pickup location" required>
+</div>
 
-  <p class="muted" style="margin-top:15px;">
-    Note: Final fare may depend on distance, tolls, parking, driver allowance
-    and other applicable charges. Confirm the total fare before booking.
-  </p>
+<div class="form-group">
+<label>Destination</label>
+<input type="text" id="destination" placeholder="Enter destination" required>
+</div>
+
+<div class="form-group">
+<label>Travel Date</label>
+<input type="date" id="date" required>
+</div>
+
+<div class="form-group">
+<label>Vehicle Type</label>
+<select id="vehicle" required>
+<option value="">Select Vehicle</option>
+<option>Sedan</option>
+<option>SUV</option>
+<option>Tempo Traveller</option>
+</select>
+</div>
+
+<div class="form-group full">
+<label>Additional Requirements</label>
+<textarea id="requirements" rows="3" placeholder="Any additional information..."></textarea>
+</div>
+
+<div class="full">
+<button type="submit" class="btn submit-btn">
+<i class="fa-brands fa-whatsapp"></i>
+Send Booking Request
+</button>
+</div>
+
+</div>
+</form>
+
+<p style="color:#a8bdb1;font-size:12px;margin-top:18px;">
+Note: Final fare may depend on distance, tolls, parking,
+driver allowance and other applicable charges. Confirm the
+total fare before booking.
+</p>
+
+</div>
+</div>
 </section>
+
+<!-- CONTACT -->
 
 <section id="contact">
-  <h2 class="section-title">Contact <span class="green">Us</span></h2>
-  <div class="card">
-    <h3>N.K. TRANSPORTS</h3>
-    <p>For bookings and enquiries, contact us.</p>
-    <p style="margin-top:15px;">
-      Phone: <a class="green" href="tel:9980928885">9980928885</a>
-    </p>
-    <p>
-      WhatsApp:
-      <a class="green" href="https://wa.me/919980928885">Chat with us</a>
-    </p>
-  </div>
+<div class="container">
+
+<div class="section-heading">
+<h2>Contact <span>Us</span></h2>
+<div class="small-line"></div>
+<p>We are here to help with your travel enquiries.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+<i class="fa-solid fa-phone"></i>
+<h3>Call Us</h3>
+<p>9980928885</p>
+<a href="tel:9980928885" class="btn" style="margin-top:15px;">
+Call Now
+</a>
+</div>
+
+<div class="contact-card">
+<i class="fa-brands fa-whatsapp"></i>
+<h3>WhatsApp</h3>
+<p>Chat with us for bookings.</p>
+<a href="https://wa.me/919980928885" target="_blank" class="btn" style="margin-top:15px;">
+Chat Now
+</a>
+</div>
+
+<div class="contact-card">
+<i class="fa-solid fa-car-side"></i>
+<h3>N.K. TRANSPORTS</h3>
+<p>Your journey, our priority.</p>
+</div>
+
+</div>
+</div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-  <div class="logo">N.K. TRANSPORTS</div>
-  <p>Travel Smart. Travel Safe.</p>
-  <p>© 2026 N.K. TRANSPORTS. All rights reserved.</p>
+
+<h2><i class="fa-solid fa-car-side"></i> N.K. TRANSPORTS</h2>
+
+<p>Travel Smart. Travel Safe.</p>
+
+<div class="social-icons">
+<a href="tel:9980928885"><i class="fa-solid fa-phone"></i></a>
+<a href="https://wa.me/919980928885" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+
+<p>© 2026 N.K. TRANSPORTS. All rights reserved.</p>
+
 </footer>
 
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/919980928885"
+target="_blank" class="whatsapp" aria-label="WhatsApp">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- BOOKING JAVASCRIPT -->
+
 <script>
-  lucide.createIcons();
+const dateInput = document.getElementById("date");
 
-  document.getElementById("bookingForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+// Prevent selecting past dates
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
 
-    const name = document.getElementById("name").value;
-    const phone = document.getElementById("phone").value;
-    const pickup = document.getElementById("pickup").value;
-    const destination = document.getElementById("destination").value;
+dateInput.min = localToday;
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const pickup = document.getElementById("pickup").value.trim();
+    const destination = document.getElementById("destination").value.trim();
     const date = document.getElementById("date").value;
     const vehicle = document.getElementById("vehicle").value;
-    const message = document.getElementById("message").value;
+    const requirements = document.getElementById("requirements").value.trim();
 
-    const bookingMessage =
-      "N.K. TRANSPORTS - Booking Request\n\n" +
-      "Name: " + name + "\n" +
-      "Phone: " + phone + "\n" +
-      "Pickup: " + pickup + "\n" +
-      "Destination: " + destination + "\n" +
-      "Date: " + date + "\n" +
-      "Vehicle: " + vehicle + "\n" +
-      "Additional Details: " + message;
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return;
+    }
 
-    const whatsappNumber = "919980928885";
+    const message =
+`NEW BOOKING REQUEST - N.K. TRANSPORTS
+
+Name: ${name}
+Phone: ${phone}
+Pickup: ${pickup}
+Destination: ${destination}
+Travel Date: ${date}
+Vehicle: ${vehicle}
+Additional Requirements: ${requirements || "None"}
+
+Please confirm availability and final fare.`;
+
     const whatsappURL =
-      "https://wa.me/" + whatsappNumber +
-      "?text=" + encodeURIComponent(bookingMessage);
+        "https://wa.me/919980928885?text=" + encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
-  });
+});
 </script>
 
 </body>
